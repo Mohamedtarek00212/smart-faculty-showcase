@@ -31,7 +31,7 @@ The school website and staff portal use **React** and **Vite**, with a **NestJS*
 
 ## Screenshots & Demo
 
-[![Smart Faculty demo title card](assets/demo-preview.webp)](https://github.com/Mohamedtarek00212/smart-faculty-showcase/releases/download/showcase-v1/smart-faculty-demo.mp4)
+[![School website homepage with graduates tossing their caps and the announcements bar above](assets/demo-preview.webp)](https://github.com/Mohamedtarek00212/smart-faculty-showcase/releases/download/showcase-v1/smart-faculty-demo.mp4)
 
 The demo follows a visitor through the school website and Mr. Porter, then shows a course specification being saved and an attendance report being exported. The portal and attendance scenes use demo workspaces.
 
