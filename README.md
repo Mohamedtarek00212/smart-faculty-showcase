@@ -2,63 +2,71 @@
 
 **School of Business & Economics**
 
-Smart Faculty brings together a bilingual school website, a public virtual assistant, a quality assurance portal, and a smart attendance system. Visitors can explore the school and its academic programs, while staff can manage course documentation and review lecture attendance online.
+Smart Faculty helps students explore the school and its programs, and gives staff tools to manage course files and review lecture attendance.
 
-[Visit the school website](https://buc-school-of-business-economics.vercel.app/) · [Get the 75-second demo video (MP4)](https://github.com/Mohamedtarek00212/smart-faculty-showcase/releases/download/showcase-v1/smart-faculty-demo.mp4)
+![School homepage showing graduates tossing their caps beneath the yellow announcements bar](assets/demo-preview.webp)
 
-## Project Overview
+**[Visit the Website](https://buc-school-of-business-economics.vercel.app/)** · **[Download Demo · 75s](https://github.com/Mohamedtarek00212/smart-faculty-showcase/releases/download/showcase-v1/smart-faculty-demo.mp4)**
 
-Students and visitors need clear information about what the school offers and what they will study. Inside the school, faculty and staff need accessible records for course preparation, quality assurance, and attendance. Smart Faculty addresses both needs through a public website and dedicated staff tools.
+**Explore the Demo** — The live website includes Mr. Porter. The video also shows the Quality Assurance Portal and Smart Attendance with demo data.
+
+## Smart Faculty at a Glance
+
+<picture>
+  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/Mohamedtarek00212/smart-faculty-showcase/main/assets/at-a-glance-mobile.webp">
+  <img src="assets/at-a-glance.webp" alt="Four Smart Faculty interfaces. School Website to explore study plans, Mr. Porter for academic questions, Quality Assurance Portal to organize course files, and Smart Attendance to review lecture attendance.">
+</picture>
+
+[School Website](#school-website) · [Mr. Porter](#mr-porter) · [Quality Assurance Portal](#quality-assurance-portal) · [Smart Attendance](#smart-attendance)
+
+## Why Smart Faculty
+
+Prospective students need to know what they will study before choosing a program. Faculty and staff need to find, update, and review course records during the semester. The bilingual website and Mr. Porter make information easier to explore. The internal tools give staff a place to continue work on a course file or check attendance for a specific lecture.
 
 ## Project Components
 
-- **School Website** gives prospective and current students a place to browse academic programs, see study plans by level, and check upcoming events in Arabic or English.
-- **Mr. Porter** answers common questions about the school and its programs. Visitors can ask a question from the website and follow relevant links for more detail.
-- **Quality Assurance Portal** gives faculty members, teaching assistants, and quality assurance staff a shared workspace for organizing course files. Faculty can complete a course specification, save a draft, and return to it when the file needs updating.
-- **Smart Attendance** gives instructors a lecture-level view of present, late, and absent records. Instructors can filter the roster by status and export an Excel report for review.
+### School Website
+
+Choose a level in the Business Information Systems study plan to see the course titles and codes for each semester.
+
+![The BIS study plan with Level 2 expanded to show fall and spring courses](assets/bis-study-plan.webp)
+
+### Mr. Porter
+
+Ask “What do students study in BIS?” to get examples of subjects in the program directly from the website.
+
+<img src="assets/mr-porter.webp" alt="Mr. Porter answering what students study in BIS with examples of courses" width="408">
+
+### Quality Assurance Portal
+
+Complete a course specification, save it as a draft, and return to finish it in the program workspace.
+
+![A sample course specification in the demo workspace with the Draft saved confirmation](assets/quality-assurance.webp)
+
+### Smart Attendance
+
+Select a lecture to see present, late, and absent records, then export its attendance report to Excel for review.
+
+![Demo lecture dashboard showing present, late, and absent totals and the Download lecture Excel control](assets/smart-attendance.webp)
 
 ## Architecture
 
 ```mermaid
-flowchart TD
-    Visitors["Prospective students and visitors"] --> Site["School Website"]
-    Site -->|"Website assistant"| Porter["Mr. Porter"]
-    AcademicTeam["Faculty, teaching assistants and quality staff"] --> Quality["Quality Assurance Portal"]
-    Instructors["Instructors"] --> Attendance["Smart Attendance"]
+flowchart LR
+    subgraph Faculty["School website and staff portal"]
+        direction TB
+        Website["React website"] --> Porter["Mr. Porter"]
+        Portal["React quality assurance portal"] --> FacultyAPI["NestJS API"]
+        FacultyAPI -->|Prisma| FacultyDB[("PostgreSQL")]
+        FacultyAPI --> Attachments["Private attachment storage"]
+    end
+
+    subgraph Attendance["Smart Attendance"]
+        direction TB
+        Dashboard["React instructor dashboard"] --> AttendanceAPI["FastAPI service"]
+        AttendanceAPI --> AttendanceDB[("Attendance records")]
+    end
 ```
 
-The school website and staff portal use **React** and **Vite**, with a **NestJS** backend and **PostgreSQL** accessed through **Prisma**. Mr. Porter is available from the public website. Smart Attendance runs as a separate application with a **React** dashboard and a **FastAPI** service.
-
-## Screenshots & Demo
-
-[![School website homepage with graduates tossing their caps and the announcements bar above](assets/demo-preview.webp)](https://github.com/Mohamedtarek00212/smart-faculty-showcase/releases/download/showcase-v1/smart-faculty-demo.mp4)
-
-The demo follows a visitor through the school website and Mr. Porter, then shows a course specification being saved and an attendance report being exported. The portal and attendance scenes use demo workspaces.
-
-### School Website
-
-![Business Information Systems program page on the school website](assets/school-website.webp)
-
-The BIS program page introduces the specialization and leads to its study plan.
-
-### Mr. Porter
-
-<img src="assets/mr-porter.webp" alt="Mr. Porter answering a visitor's question about what students study in BIS" width="420">
-
-A visitor asks what students study in BIS and gets examples of subjects covered in the program.
-
-### Quality Assurance Portal
-
-![Course specification and saved draft confirmation in the demo workspace](assets/quality-assurance.webp)
-
-A sample course specification is saved as a draft in the program workspace.
-
-### Smart Attendance
-
-![Demo lecture overview with counts for present, late, and absent students](assets/smart-attendance.webp)
-
-The instructor view summarizes attendance for a sample lecture and provides access to the lecture report.
-
-## Live Website
-
-Explore the school's academic programs, study plans, events, and Mr. Porter. [School of Business & Economics website](https://buc-school-of-business-economics.vercel.app/)
+- **Website and portal** use React and Vite. The NestJS API manages course records in PostgreSQL through Prisma and uses private storage for attachments.
+- **Smart Attendance** runs separately with a React and Vite dashboard and a FastAPI service. Local development uses SQLite, while the Docker setup uses PostgreSQL.
